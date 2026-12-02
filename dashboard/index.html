@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — the pre-token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">TOKEN RADAR &middot; PRE-TOKEN LAUNCH RADAR</p>
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="sub">Every protocol in the snapshot, ranked by the value a reader can still capture: the fitted launch value times the launch odds. No hand-kept list of names — the value follows from each protocol's own figures.</p>
+    <p class="meta" id="metaLine">Loading…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <section class="strip" id="integrity" aria-label="Integrity strip"></section>
+
+  <section class="how" aria-label="How the value is built">
+    <h2>How the value is built</h2>
+    <div id="howBody"></div>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <div class="lanes" id="lanes" role="tablist" aria-label="Lanes"></div>
+    <div class="filters">
+      <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Sort <select id="sort">
+        <option value="rank">Rank</option>
+        <option value="implied">Implied value</option>
+        <option value="odds">Launch odds</option>
+        <option value="net">Net per hour</option>
+        <option value="tvl">TVL</option>
+      </select></label>
+      <label class="check"><input id="farmOnly" type="checkbox"> Farmable with positive net/hour only</label>
+    </div>
+  </section>
+
+  <section id="detail" class="detail" aria-label="Protocol detail" hidden></section>
+
+  <section class="boardwrap" aria-label="Ranked board">
+    <table class="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="lane">Lane</th>
+        <th data-k="category">Category</th><th data-k="tvl">TVL</th><th data-k="implied">Implied value</th>
+        <th data-k="odds">Launch odds</th><th data-k="net">Net / hour</th><th data-k="verdict">Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="method" aria-label="Method, in full">
+    <h2>Method, in full</h2>
+    <div id="methodBody"></div>
+  </section>
+
+  <footer>
+    <p>Data: DefiLlama protocol snapshot, fetched once and frozen — see the snapshot's own <span id="asOf"></span> date. A protocol is said to <em>record no token</em>, never that it has none: the record is DefiLlama's, not proof. Implied values are this radar's own claim, never make.fun's. Farm costs count gas and fees only; the $50–$200 a step deploys is capital, not a cost, and the farmer keeps it.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
